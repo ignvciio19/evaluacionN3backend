@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Reserva | Biblioteca ITID</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f5f5f5; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: #003366; color: white; padding: 15px 0; text-align: center; }
+        .container { width: 100%; max-width: 480px; margin: 50px auto; background: white; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; }
+        .card-header { background-color: #f8f9fa; padding: 25px; border-bottom: 1px solid #eee; text-align: center; }
+        .card-header h1 { margin: 0; color: #333; font-size: 1.5rem; }
+        .card-header p { margin: 5px 0 0; color: #666; }
+        .card-body { padding: 30px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: bold; color: #444; margin-bottom: 8px; }
+        .form-group input[type="text"], .form-group select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; box-sizing: border-box; }
+        .info-box { background-color: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin-bottom: 25px; color: #0d47a1; font-size: 0.9rem; line-height: 1.5; }
+        .btn-confirm { width: 100%; background-color: #e31c23; color: white; padding: 14px; border: none; border-radius: 4px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        .btn-confirm:hover { background-color: #c4161c; }
+        .btn-cancel { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 0.9rem; }
+        .btn-cancel:hover { text-decoration: underline; }
+        .alert-error { background-color: #fee2e2; color: #991b1b; padding: 20px; border-radius: 6px; text-align: center; }
+        .alert-error h3 { margin-top: 0; }
+    </style>
+</head>
+<body>
+    <header>Sistema de Reservas ITID</header>
+
+    <div class="container">
+        {% if esta_ocupada %}
+            <div class="card-body">
+                <div class="alert-error">
+                    <h3>🚫 Espacio No Disponible</h3>
+                    <p>Esta sala ya se encuentra reservada en este horario.</p>
+                    <div style="margin: 20px 0; text-align: left; background: white; padding: 15px; border-radius: 4px;">
+                        {% for reserva in reservas_activas %}
+                        <strong>Horario ocupado:</strong><br>
+                        Inicio: {{ reserva.fecha_hora_inicio|date:"H:i" }}<br>
+                        Término: {{ reserva.fecha_hora_termino|date:"H:i" }}
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'lista_salas' %}" class="btn-confirm" style="display:block; text-decoration:none;">Buscar otra sala</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="card-header">
+                <h1>Confirmar Reserva</h1>
+                <p>{{ sala.nombre }}</p>
+            </div>
+            <div class="card-body">
+                <div class="info-box">
+                    ⏰ <strong>Recuerda:</strong> El uso máximo de la sala es de 2 horas. El sistema liberará la sala automáticamente al finalizar este tiempo.
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="id_rut">Ingresa tu RUT:</label>
+                        {{ form.rut }}
+                    </div>
+                    <input type="submit" value="Confirmar mi reserva" class="btn-confirm">
+                </form>
+                <a href="{% url 'lista_salas' %}" class="btn-cancel">Cancelar y volver</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

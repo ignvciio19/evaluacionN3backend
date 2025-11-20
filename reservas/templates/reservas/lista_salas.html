@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Espacios | Biblioteca ITID</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #f5f5f5; color: #333; }
+        header { background-color: #003366; color: white; padding: 15px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .header-content { max-width: 1100px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+        .main-container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        .page-title { text-align: center; margin-bottom: 40px; }
+        .page-title h1 { font-size: 2.2rem; color: #003366; margin-bottom: 10px; }
+        .page-title p { color: #666; font-size: 1.1rem; }
+        .grid-salas { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid #e0e0e0; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.15); }
+        .card-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .card-body { padding: 25px; }
+        .card-title { margin: 0 0 10px; font-size: 1.4rem; color: #222; }
+        .card-info { margin-bottom: 20px; color: #555; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+        .status-badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+        .disponible { background-color: #e6fffa; color: #2c7a7b; border: 1px solid #b2f5ea; }
+        .btn-reservar { display: block; width: 100%; padding: 12px; text-align: center; background-color: #e31c23; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; transition: background 0.3s; box-sizing: border-box; }
+        .btn-reservar:hover { background-color: #c4161c; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">ITID BIBLIOTECA</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="page-title">
+            <h1>Reserva de Salas de Estudio</h1>
+            <p>Selecciona un espacio disponible para tu grupo de trabajo.</p>
+        </div>
+
+        <div class="grid-salas">
+            {% for sala in salas %}
+            <div class="card">
+                <img src="https://i.postimg.cc/x1cQZnjm/bibliteca.jpg" alt="Sala de estudio" class="card-img">
+                <div class="card-body">
+                    <h2 class="card-title">{{ sala.nombre }}</h2>
+                    <div class="card-info">
+                        <span> Capacidad: {{ sala.capacidad_maxima }} personas</span>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <span class="status-badge disponible">Disponible ahora</span>
+                    </div>
+                    <a href="{% url 'reservar_sala' sala.id %}" class="btn-reservar">RESERVAR TURNO</a>
+                </div>
+            </div>
+            {% empty %}
+            <p style="text-align: center; width: 100%; grid-column: 1/-1;">No hay salas disponibles en este momento.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
